@@ -5,9 +5,14 @@ import java.util.Arrays;
 import java.util.List;
 
 public enum FileType {
+    XML_TEST("XML files", FilenameType.XML_TEST),
     OSMO_ACTION("Osmo action", FilenameType.OSMO_ACTION),
     CANON("Canon", FilenameType.CANON),
-    SAMSUNG_S22("Samsung s22", FilenameType.SAMSUNG_S22);
+    SAMSUNG_S22("Samsung s22", FilenameType.SAMSUNG_S22),
+    HASH("Hash", FilenameType.HASH),
+    BUFFERED_HASH("Hash large", FilenameType.BUFFERED_HASH),
+    IMPROVED_HASH("Hash fast", FilenameType.IMPROVED_HASH),
+    CONCURRENT_HASH("Hash concurrent", FilenameType.CONCURRENT_HASH);
 
     FileType(String label, FilenameType filenameType) {
         this.label = label;

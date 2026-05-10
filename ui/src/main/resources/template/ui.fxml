@@ -9,7 +9,8 @@
 <?import javafx.scene.control.ComboBox?>
 
 <?import javafx.scene.control.CheckBox?>
-<VBox fx:id="root" fx:controller="com.excalibur.media.ui.controller.UIController" xmlns:fx="http://javafx.com/fxml">
+<?import javafx.scene.control.TextArea?>
+<VBox fx:controller="com.excalibur.media.ui.controller.UIController" xmlns:fx="http://javafx.com/fxml">
 
     <HBox alignment="BASELINE_LEFT" spacing="20.0" >
         <padding>
@@ -31,11 +32,20 @@
 
     <HBox alignment="BASELINE_LEFT" spacing="20.0">
         <padding>
-            <Insets bottom="20.0" left="20.0" right="20.0" top="10.0"/>
+            <Insets bottom="10.0" left="20.0" right="20.0" top="10.0"/>
         </padding>
         <Button text="Format filenames" onAction="#onFormatButtonClick"/>
         <Button text="Count files" onAction="#onCountButtonClick"/>
-        <Label fx:id="output"/>
+        <Button text="Hash" onAction="#onHashButtonClick"/>
+    </HBox>
+
+    <HBox alignment="BASELINE_LEFT" spacing="20.0" VBox.vgrow="ALWAYS">
+        <padding>
+            <Insets bottom="20.0" left="20.0" right="20.0" top="10.0"/>
+        </padding>
+        <TextArea fx:id="output" editable="false" wrapText="true"
+                  maxWidth="Infinity" HBox.hgrow="ALWAYS" prefHeight="100"
+                  style="-fx-background-color: transparent; -fx-padding: 0;"/>
     </HBox>
 
 </VBox>

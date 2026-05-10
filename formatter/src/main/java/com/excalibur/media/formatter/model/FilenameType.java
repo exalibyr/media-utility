@@ -1,12 +1,14 @@
 package com.excalibur.media.formatter.model;
 
-import java.util.Collections;
-import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
 import java.util.regex.Pattern;
 
 public enum FilenameType {
+    HASH, BUFFERED_HASH, IMPROVED_HASH, CONCURRENT_HASH,
+    XML_TEST(
+            Pattern.compile("pom"), ".xml"
+    ),
     CANON(
             Pattern.compile("^\\d{4}-\\d{2}-\\d{4}-\\d{2}-\\d{6}$"),
             ".jpg", ".jpeg", ".mp4", ".cr3", ".xmp"
@@ -19,21 +21,25 @@ public enum FilenameType {
             ".jpg", ".mp4", ".dng"
     );
 
-    FilenameType(Pattern pattern, String... extensions) {
-        this(List.of(pattern), extensions);
+    FilenameType() {
+        this(false, List.of(), Set.of());
     }
 
-    FilenameType(List<Pattern> patterns, String... extensions) {
-        this.patterns = patterns;
+    FilenameType(Pattern pattern, String... extensions) {
+        this(true, List.of(pattern), Set.of(extensions));
+    }
 
-        Set<String> set = new HashSet<>(extensions.length);
-        Collections.addAll(set, extensions);
-        this.extensions = Collections.unmodifiableSet(set);
+    FilenameType(boolean validate, List<Pattern> patterns, Set<String> extensions) {
+        this.validate = validate;
+        this.patterns = patterns;
+        this.extensions = extensions;
     }
 
     private final List<Pattern> patterns;
 
     private final Set<String> extensions;
+
+    private final boolean validate;
 
     public List<Pattern> patterns() {
         return patterns;
@@ -43,11 +49,12 @@ public enum FilenameType {
         return extensions;
     }
 
+    public boolean validate() {
+        return validate;
+    }
+
     @Override
     public String toString() {
-        return "FilenameType{" +
-                "pattern=" + patterns +
-                ", extensions=" + extensions +
-                '}';
+        return this.name();
     }
 }

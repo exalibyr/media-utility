@@ -1,10 +1,19 @@
 package com.excalibur.media.support.exception;
 
 public class OperationFailedException extends RuntimeException {
-    public OperationFailedException(String message) {
+    OperationFailedException(String message) {
         super(message);
     }
 
-    public OperationFailedException() {
+    public OperationFailedException(Throwable cause) {
+        super(cause);
+    }
+
+    OperationFailedException() {
+        super();
+    }
+
+    OperationFailedException(String message, Throwable cause) {
+        super(message, cause);
     }
 }

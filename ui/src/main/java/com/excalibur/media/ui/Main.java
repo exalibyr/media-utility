@@ -11,7 +11,7 @@ public class Main extends Application {
     @Override
     public void start(Stage stage) throws IOException {
         FXMLLoader fxmlLoader = new FXMLLoader(Main.class.getResource("/template/ui.fxml"));
-        Scene scene = new Scene(fxmlLoader.load(), 600, 180);
+        Scene scene = new Scene(fxmlLoader.load());
         stage.setTitle("Formatter utility");
         stage.setScene(scene);
         stage.show();

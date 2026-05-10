@@ -1,13 +1,13 @@
 package com.excalibur.media.ui.controller;
 
 import com.excalibur.media.formatter.service.MediaService;
+import com.excalibur.media.support.exception.OperationNotSupportedException;
 import com.excalibur.media.ui.model.FileType;
 import com.excalibur.media.support.exception.OperationFailedException;
 import javafx.collections.FXCollections;
 import javafx.fxml.FXML;
 import javafx.fxml.Initializable;
 import javafx.scene.control.*;
-import javafx.scene.layout.VBox;
 import java.net.URL;
 import java.util.Arrays;
 import java.util.ResourceBundle;
@@ -16,16 +16,13 @@ import java.util.function.BiFunction;
 public class UIController implements Initializable {
 
     @FXML
-    private VBox root;
-
-    @FXML
     private TextField filePath;
 
     @FXML
     private ComboBox<String> fileType;
 
     @FXML
-    private Label output;
+    private TextArea output;
 
     @FXML
     private CheckBox includeSubfolders;
@@ -47,6 +44,10 @@ public class UIController implements Initializable {
         //TODO
     }
 
+    public void onHashButtonClick() {
+        doCommand((path, service) -> service.hashFiles(path));
+    }
+
     public void onFormatButtonClick() {
         doCommand((path, service) -> String.format("Formatted %s files", service.renameFiles(path)));
     }
@@ -55,12 +56,9 @@ public class UIController implements Initializable {
         doCommand((path, service) -> String.format("Found %s files", service.countFiles(path)));
     }
 
-    public void onNumerateButtonClick() {
-        doCommand((path, service) -> String.format("Numerated %s files", service.countFiles(path)));
-    }
-
     private void doCommand(BiFunction<String, MediaService, String> f) {
 
+        this.output.setText("Working...");
         String path = filePath.getText();
         FileType type = FileType.of(fileType.getValue());
 
@@ -68,7 +66,7 @@ public class UIController implements Initializable {
             try {
                 this.output.setText(
                         f.apply(
-                                path,
+                                path.replaceAll("['|\"]", ""),
                                 MediaService.forTypeWithRecursive(
                                         type.getFilenameType(),
                                         includeSubfolders.isSelected()
@@ -76,8 +74,16 @@ public class UIController implements Initializable {
                         )
                 );
             } catch (OperationFailedException e) {
-                this.output.setText("Error");
+                System.err.printf("%nException - %sCause - %s%n", e.getMessage(), e.getCause());
+                e.printStackTrace();
+                System.err.println();
+                this.output.setText(e.getMessage());
+            } catch (OperationNotSupportedException e) {
+                System.err.println(e.getMessage());
+                this.output.setText(e.getMessage());
             }
+        } else {
+            this.output.setText("Path or type is missing!");
         }
     }
 
